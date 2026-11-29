@@ -1,0 +1,37 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <title>Flask List</title>
+  <style>
+    body { font-family: sans-serif; max-width: 500px; margin: 2rem auto; }
+    li { display: flex; justify-content: space-between; margin: 0.4rem 0; }
+    form.inline { display: inline; }
+    calc { display: flex; }
+  </style>
+</head>
+<body>
+  <h1>Items</h1>
+
+  <form action="{{ url_for('index') }}" method="post">
+    <input type="text" name="text" placeholder="Enter text..." required autofocus>
+    <button type="submit">Add</button>
+  </form>
+
+  <ul>
+    {% for item in items %}
+      <li>
+        <span>{{ item.text }}</span>
+        <form class="inline" action="{{ url_for('delete_item', item_id=item.id) }}" method="post">
+          <button type="submit">Remove</button>
+        </form>
+      </li>
+    {% else %}
+      <li>No items yet.</li>
+    {% endfor %}
+  </ul>
+  <div calss="calc">
+    <input type="number" name="num1">
+  </div>
+</body>
+</html>
